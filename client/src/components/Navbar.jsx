@@ -26,7 +26,10 @@ export default function Navbar() {
         <div className="nav__actions">
           {user ? (
             <>
-              <span className="nav__user">Hi, {user.name.split(' ')[0]}</span>
+              <NavLink to="/profile" className="nav__profile" aria-label="My Profile">
+                <span className="avatar" aria-hidden="true">{user.name.trim().charAt(0).toUpperCase()}</span>
+                <span className="nav__user">My Profile</span>
+              </NavLink>
               <button type="button" className="btn btn--ghost" onClick={handleSignout}>Sign out</button>
             </>
           ) : (

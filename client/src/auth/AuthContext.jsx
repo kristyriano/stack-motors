@@ -12,6 +12,13 @@ export function AuthProvider({ children }) {
     setSession(jwt)
   }
 
+  // Keeps the navbar in sync after the user edits their profile
+  const updateSessionUser = (changes) => {
+    const next = { ...session, user: { ...session.user, ...changes } }
+    auth.authenticate(next)
+    setSession(next)
+  }
+
   const logout = async () => {
     auth.clearJWT()
     setSession(false)
@@ -19,7 +26,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user: session ? session.user : null, token: session ? session.token : null, login, logout }}>
+    <AuthContext.Provider value={{ user: session ? session.user : null, token: session ? session.token : null, login, logout, updateSessionUser }}>
       {children}
     </AuthContext.Provider>
   )
