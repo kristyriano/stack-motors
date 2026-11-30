@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import CarIllustration from './CarIllustration.jsx'
 
 const money = (n) => Number(n).toLocaleString('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 })
@@ -8,12 +9,12 @@ export default function VehicleCard({ vehicle: v, children }) {
   const color = swatch[(v.color || '').toLowerCase()] || v.color || '#C9D3DE'
   return (
     <article className="car">
-      <div className="car__img">
+      <Link to={v._id ? `/vehicles/${v._id}` : '/inventory'} className="car__img" tabIndex={-1} aria-hidden="true">
         {v.imageUrl ? <img src={v.imageUrl} alt={`${v.year} ${v.make} ${v.model}`} /> : <CarIllustration color={color} />}
-      </div>
+      </Link>
       <div className="car__body">
         <span className={`badge ${badgeClass[v.status] || ''}`}>{v.status}</span>
-        <h3>{v.year} {v.make} {v.model}</h3>
+        <h3><Link to={`/vehicles/${v._id}`} className="car__link">{v.year} {v.make} {v.model}</Link></h3>
         <p className="car__meta">{Number(v.mileage).toLocaleString('en-CA')} km · {v.fuelType} · {v.transmission}</p>
         <p className="car__price">{money(v.price)}</p>
         {children}

@@ -8,6 +8,8 @@ import Signup from './pages/Signup.jsx'
 import Inventory from './pages/Inventory.jsx'
 import VehicleForm from './pages/VehicleForm.jsx'
 import NotFound from './pages/NotFound.jsx'
+import VehicleDetails from './pages/VehicleDetails.jsx'
+import Profile from './pages/Profile.jsx'
 
 export default function App() {
   return (
@@ -20,6 +22,8 @@ export default function App() {
           <Route path="/signup" element={<Signup />} />
           <Route path="/inventory" element={<Inventory />} />
           <Route path="/vehicles/new" element={<PrivateRoute><VehicleForm /></PrivateRoute>} />
+          <Route path="/vehicles/:vehicleId" element={<VehicleDetails />} />
+          <Route path="/profile" element={<PrivateRoute><Profile /></PrivateRoute>} />
           <Route path="/vehicles/:vehicleId/edit" element={<PrivateRoute><VehicleForm /></PrivateRoute>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
