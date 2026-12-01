@@ -1,4 +1,5 @@
 import User from '../models/user.model.js'
+import Vehicle from '../models/vehicle.model.js'
 
 const errorMessage = (err) => {
   if (err.code === 11000) return 'Email already exists'
@@ -67,8 +68,10 @@ const update = async (req, res) => {
 // DELETE /api/users/:userId
 const remove = async (req, res) => {
   try {
-    const deleted = await req.profile.deleteOne()
-    res.json({ message: 'User deleted', _id: deleted._id })
+    const user = req.profile
+    const result = await Vehicle.deleteMany({ owner: user._id })
+    await user.deleteOne()
+    res.json({ message: 'User deleted', _id: user._id, vehiclesDeleted: result.deletedCount })
   } catch (err) {
     return res.status(400).json({ error: errorMessage(err) })
   }
