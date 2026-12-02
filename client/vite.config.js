@@ -1,7 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// During development, calls to /api and /auth are sent to the Express server
 export default defineConfig({
   plugins: [react()],
   server: {
@@ -9,5 +8,12 @@ export default defineConfig({
       '/api': 'http://localhost:3000',
       '/auth': 'http://localhost:3000',
     },
+  },
+  // Vitest unit tests: run in a fake browser (jsdom), only files in src/
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: './src/tests/setup.js',
+    include: ['src/**/*.test.{js,jsx}'],
   },
 })
