@@ -18,7 +18,7 @@ export default function Inventory() {
     let active = true
     setLoading(true)
     listVehicles(status === 'All' ? '' : `?status=${status}`)
-      .then((data) => active && setVehicles(data))
+      .then((data) => active && setVehicles(Array.isArray(data) ? data : []))
       .catch((err) => active && setError(err.message))
       .finally(() => active && setLoading(false))
     return () => { active = false }
