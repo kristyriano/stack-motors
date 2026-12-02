@@ -12,6 +12,7 @@ export default function HowItWorks() {
       <div className="container">
         <p className="eyebrow">How it works</p>
         <h2>Three steps to an organized lot</h2>
+        <p className="lead">New: every update to Stack Motors is tested automatically with GitHub Actions and deployed to Vercel as soon as it is merged.</p>
         <ol className="steps">
           {steps.map((s) => (
             <li key={s.n} className="step">
